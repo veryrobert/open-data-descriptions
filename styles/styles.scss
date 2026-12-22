@@ -31,3 +31,5 @@ select.govuk-select { width: 100%; }
 .govuk-body, .govuk-list, .govuk-table, .govuk-label, .govuk-hint, .govuk-input, .govuk-select, .govuk-button, .govuk-details, .govuk-tag, .govuk-service-navigation, .govuk-service-navigation__toggle, .govuk-table__caption--s { @include govuk-font-size($size: 16); }
 .govuk-heading-l { margin-bottom: govuk-spacing(3); }
 .govuk-heading-m { padding-top: govuk-spacing(3); margin-bottom: govuk-spacing(2); }
+// Tags are 14px, smaller than the GOV.UK scale.
+.govuk-tag, .govuk-phase-banner__content__tag { font-size: 14px; }

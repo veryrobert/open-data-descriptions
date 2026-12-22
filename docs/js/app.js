@@ -99,7 +99,8 @@ function bullets(text, skip = []) {
   return ul;
 }
 
-function show(list, status, found, key, right) {
+// Lists the first 4 results and returns a short account of them.
+function show(list, found, key, right) {
   list.replaceChildren(...found.slice(0, 4).map((t) => {
     const li = document.createElement("li");
     li.className = "pd-result";
@@ -128,9 +129,8 @@ function show(list, status, found, key, right) {
     return li;
   }));
   const place = right ? found.findIndex((t) => right.includes(t.code)) + 1 : 0;
-  status.textContent = !found.length ? "Nothing found"
-    : !right ? `${found.length.toLocaleString("en-IE")} found`
-    : place ? `Right dataset is number ${place} in the list` : "Right dataset not found";
+  return right ? (place ? `right dataset is number ${place}` : "right dataset not found")
+    : found.length ? `${found.length.toLocaleString("en-IE")} datasets found` : "nothing found";
 }
 
 const example = $("ex").textContent;
@@ -140,12 +140,17 @@ let search, questions = [];
 function run(text) {
   if (!search || !text.trim()) return;
   const known = questions.find((x) => x.q === text.trim());
-  show($("ro"), $("so"), search.old(text), "old", known?.ok);
-  show($("rn"), $("sn"), search.new(text), "new", known?.ok);
-  $("all").value = known ? known.q : "";
+  const current = show($("ro"), search.old(text), "old", known?.ok);
+  const rewritten = show($("rn"), search.new(text), "new", known?.ok);
+  $("summary").replaceChildren(`Current descriptions: ${current}.`, document.createElement("br"), `New descriptions: ${rewritten}.`);
 }
 $("f").addEventListener("submit", (e) => { e.preventDefault(); run($("q").value); });
-$("all").addEventListener("change", (e) => { if (e.target.value) { $("q").value = e.target.value; run(e.target.value); } });
+$("examples").addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+  $("q").value = link.textContent;
+  run(link.textContent);
+});
 
 try {
   const [tables, qs] = await Promise.all(["tables.json", "questions.json"].map(async (u) => {
@@ -155,9 +160,8 @@ try {
   }));
   questions = qs;
   search = { old: index(tables, "old"), new: index(tables, "new") };
-  $("all").append(...qs.map((x) => new Option(x.q, x.q)));
   if (!$("q").value) $("q").value = qs.find((x) => x.q.includes("Malin Head")).q;
   run($("q").value);
 } catch {
-  $("so").textContent = $("sn").textContent = "The data did not load. Refresh the page to try again.";
+  $("summary").textContent = "The data did not load. Refresh the page to try again.";
 }

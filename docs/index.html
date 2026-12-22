@@ -35,13 +35,25 @@
 
 <h2 class="govuk-heading-m" id="compare">Compare the search results</h2>
 <form id="f" novalidate>
-<div class="govuk-form-group"><label class="govuk-label" for="q">Ask a question or type a topic</label>
+<div class="govuk-form-group"><label class="govuk-label" for="q">Search for data</label>
 <div class="pd-search"><input class="govuk-input" id="q" name="q" type="search" autocomplete="off"><button class="govuk-button" data-module="govuk-button">Search</button></div></div>
-<div class="govuk-form-group"><label class="govuk-label" for="all">Or choose an example</label><select class="govuk-select" id="all" name="all"><option value="">Choose a question</option></select></div>
 </form>
-<div class="govuk-grid-row" aria-live="polite">
-<div class="govuk-grid-column-one-half"><h3 class="govuk-heading-s">Current descriptions</h3><p class="govuk-hint" id="so">Loading</p><ol class="pd-result-list" id="ro"></ol></div>
-<div class="govuk-grid-column-one-half"><h3 class="govuk-heading-s">New descriptions</h3><p class="govuk-hint" id="sn">Loading</p><ol class="pd-result-list" id="rn"></ol></div>
+<p class="govuk-body govuk-!-margin-bottom-1">Or try one of these:</p>
+<ul class="govuk-list govuk-list--bullet" id="examples">
+<li><a class="govuk-link" href="#compare">How many hours of sun did Malin Head get last summer?</a></li>
+<li><a class="govuk-link" href="#compare">How many women are government ministers or TDs?</a></li>
+<li><a class="govuk-link" href="#compare">What is the average rent for a two bed apartment in Galway?</a></li>
+<li><a class="govuk-link" href="#compare">How much beef does Ireland sell abroad?</a></li>
+</ul>
+<div aria-live="polite"><p class="govuk-body govuk-!-font-weight-bold" id="summary">Loading</p></div>
+<div class="govuk-tabs" data-module="govuk-tabs">
+<h3 class="govuk-tabs__title">Search results</h3>
+<ul class="govuk-tabs__list">
+<li class="govuk-tabs__list-item govuk-tabs__list-item--selected"><a class="govuk-tabs__tab" href="#current">Current descriptions</a></li>
+<li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#new">New descriptions</a></li>
+</ul>
+<div class="govuk-tabs__panel" id="current"><h3 class="govuk-heading-s">Current descriptions</h3><ol class="pd-result-list" id="ro"></ol></div>
+<div class="govuk-tabs__panel" id="new"><h3 class="govuk-heading-s">New descriptions</h3><ol class="pd-result-list" id="rn"></ol></div>
 </div>
 
 <h2 class="govuk-heading-m" id="results">Results</h2>

@@ -1,0 +1,26 @@
+// GOV.UK Frontend (MIT licence) with its own colours and typeface.
+// GOV.UK and Irish government brand assets are not used.
+$green: #00594c;
+$tint: #e8f2ef;
+$border: #8dbcb2;
+@use "govuk-frontend/dist/govuk" as * with (
+  $govuk-font-family: ("Lato", arial, sans-serif),
+  $govuk-include-default-font-face: false,
+  $govuk-button-background-colour: $green,
+  $govuk-functional-colours: (brand: $green, template-background: $tint, surface-background: $tint, surface-border: $border, link: #00665a, link-hover: #00332b)
+);
+@font-face { font-family: "Lato"; src: url("fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("fonts/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { color-scheme: light; }
+html { scroll-padding-top: govuk-spacing(3); }
+.pd-header { background: $green; padding: govuk-spacing(3) 0; }
+.pd-header__name { @include govuk-font($size: 24, $weight: bold); color: #fff; margin: 0; }
+.pd-result-list { list-style: none; margin: 0 0 govuk-spacing(6); padding: 0; }
+.pd-result { border-top: 1px solid #b1b4b6; padding: govuk-spacing(3) 0; overflow-wrap: anywhere; }
+.pd-result__title { @include govuk-font($size: 19, $weight: bold); margin: 0 0 govuk-spacing(1); }
+.pd-result__notes { @include govuk-font($size: 16); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pd-result .govuk-tag { margin-bottom: govuk-spacing(1); max-width: none; }
+.pd-search { display: flex; gap: govuk-spacing(2); .govuk-button { margin: 0; flex: none; width: auto; } .govuk-input { min-width: 0; } }
+select.govuk-select { width: 100%; }
+.govuk-table td { overflow-wrap: break-word; }
+@include govuk-media-query($until: tablet) { .pd-small td, .pd-small th { @include govuk-font($size: 16); hyphens: auto; } .pd-header__name { font-size: 19px; } }

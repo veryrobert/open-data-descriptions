@@ -1,0 +1,173 @@
+question_number,question,tester,descriptions,table_chosen,confidence,judge_1,judge_2
+1,"How much beef did we sell to Britain in 2019, before Brexit kicked in?",1,current,TSA04,low,partly,partly
+2,How many people from Ukraine are living in Kerry?,1,current,UA34,low,yes,yes
+3,How many people are expected to be living in Ireland by 2050?,1,current,PEC23,low,partly,partly
+4,How many farmers in Mayo are over 65?,1,current,AVA43,low,no,no
+5,How many babies were born in Donegal in 2021?,1,current,VSA37,low,partly,no
+6,Do women still earn less than men on average?,1,current,NONE,,,
+7,How many children were in state care in 2022?,1,current,SCA20,low,yes,yes
+8,How many Brazilians moved here to work last year?,1,current,FNA02,low,no,no
+9,What's the average rent in Galway city now compared with five years ago?,1,current,RIQ02,low,yes,yes
+10,How many people died by suicide in Limerick in 2020?,1,current,VSD33,low,partly,no
+11,How many people over 80 will there be in Ireland by 2050?,1,current,PEC23,low,partly,partly
+12,"How much rubbish does the average person throw out in a year, and is it going up or down?",1,current,EIIEEA30,low,yes,yes
+13,How much of our electricity came from wind last year?,1,current,MEG03,low,no,no
+14,How much did the government take in from company tax in 2015?,1,current,GFA03,low,yes,yes
+15,How many people were living in Leitrim back in 1926?,1,current,CNA23,low,no,no
+16,How many people were killed on the roads in Donegal in 2019?,1,current,ROA11,low,partly,no
+17,Are mothers having their first baby later than they did in the 1990s?,1,current,SCA35,low,no,no
+18,Are fewer young people getting married now than twenty years ago?,1,current,VSA42,low,partly,partly
+19,Is the west getting wetter than it was 30 years ago?,1,current,MTM05,low,yes,yes
+20,Are more women having their babies by caesarean than ten years ago?,1,current,NONE,,,
+21,What share of kids in Longford go on to college after the Leaving Cert?,1,current,NONE,,,
+22,Was summer 2018 really drier than usual in Dublin?,1,current,MTM05,low,yes,yes
+23,Are there fewer dairy cows in the country now than there were five years ago?,1,current,AAA10,low,yes,yes
+24,How many of the Ukrainians who came here have found work?,1,current,UA29,low,yes,yes
+25,"Are cafes, pubs and restaurants taking in more money than they were before Covid?",1,current,MSA03,low,partly,partly
+26,"How much of the country is planted with trees, county by county?",1,current,NONE,,,
+27,How much of County Wicklow is covered in trees?,1,current,NONE,,,
+28,How many new electric cars were registered last year compared with 2018?,1,current,EIIEEA29,low,partly,partly
+29,How much of our household rubbish actually gets recycled?,1,current,EAA22,low,partly,partly
+30,How many children in primary school are in classes of 30 or more?,1,current,ED105,low,yes,yes
+31,"What was the hottest day of the year in 2018, and where was it recorded?",1,current,MTD06,low,yes,yes
+32,How many people under 25 are out of work at the moment?,1,current,MUM01,low,yes,yes
+33,What's the going rent for a two-bed in Limerick city?,1,current,RIQ02,low,yes,yes
+34,How much did the State take in from inheritance tax in 2022?,1,current,ITXS01,low,partly,partly
+35,What jobs were most women doing in 1926?,1,current,HCA19,low,no,no
+36,How many dairy cows are there in Cork?,1,current,AVA11,low,partly,no
+37,Are farmers getting older? What share of them are over 65 now compared with 2010?,1,current,AVA60,low,partly,partly
+38,What percentage of homes in Leitrim have a BER of D or worse?,1,current,EBA02,low,yes,yes
+39,Are more people being treated for cocaine problems than ten years ago?,1,current,KTA12,low,partly,partly
+40,How much stuff do we sell to America every year?,1,current,TSA09,low,no,no
+41,How many people in Mayo could speak Irish back in 1926?,1,current,HCA34,low,yes,yes
+42,What were the most popular names for baby girls in 2015?,1,current,VSA11,low,yes,yes
+43,What's the average size of a farm in Cavan?,1,current,FSA07,low,partly,no
+1,"How much beef did we sell to Britain in 2019, before Brexit kicked in?",2,current,TSA04,low,partly,partly
+2,How many people from Ukraine are living in Kerry?,2,current,UA34,low,yes,yes
+3,How many people are expected to be living in Ireland by 2050?,2,current,PEC19,high,yes,yes
+4,How many farmers in Mayo are over 65?,2,current,AVA43,low,no,no
+5,How many babies were born in Donegal in 2021?,2,current,VSA88,low,yes,yes
+6,Do women still earn less than men on average?,2,current,NONE,,,
+7,How many children were in state care in 2022?,2,current,SCA20,low,yes,yes
+8,How many Brazilians moved here to work last year?,2,current,FNA10,low,no,no
+9,What's the average rent in Galway city now compared with five years ago?,2,current,RIQ02,low,yes,yes
+10,How many people died by suicide in Limerick in 2020?,2,current,VSD33,low,partly,no
+11,How many people over 80 will there be in Ireland by 2050?,2,current,PEC19,low,yes,yes
+12,"How much rubbish does the average person throw out in a year, and is it going up or down?",2,current,EIIEEA30,low,yes,yes
+13,How much of our electricity came from wind last year?,2,current,MEG02,low,partly,partly
+14,How much did the government take in from company tax in 2015?,2,current,ITXS01,low,yes,yes
+15,How many people were living in Leitrim back in 1926?,2,current,CNA23,low,no,no
+16,How many people were killed on the roads in Donegal in 2019?,2,current,ROA29,low,partly,no
+17,Are mothers having their first baby later than they did in the 1990s?,2,current,NONE,,,
+18,Are fewer young people getting married now than twenty years ago?,2,current,VSA42,low,partly,partly
+19,Is the west getting wetter than it was 30 years ago?,2,current,MTM05,low,yes,yes
+20,Are more women having their babies by caesarean than ten years ago?,2,current,NONE,,,
+21,What share of kids in Longford go on to college after the Leaving Cert?,2,current,NONE,,,
+22,Was summer 2018 really drier than usual in Dublin?,2,current,MTM05,low,yes,yes
+23,Are there fewer dairy cows in the country now than there were five years ago?,2,current,AAA09,low,yes,yes
+24,How many of the Ukrainians who came here have found work?,2,current,UA29,low,yes,yes
+25,"Are cafes, pubs and restaurants taking in more money than they were before Covid?",2,current,MSI03,low,partly,partly
+26,"How much of the country is planted with trees, county by county?",2,current,NONE,,,
+27,How much of County Wicklow is covered in trees?,2,current,NONE,,,
+28,How many new electric cars were registered last year compared with 2018?,2,current,EIIEEA29,low,partly,partly
+29,How much of our household rubbish actually gets recycled?,2,current,EAA22,low,partly,partly
+30,How many children in primary school are in classes of 30 or more?,2,current,ED105,low,yes,yes
+31,"What was the hottest day of the year in 2018, and where was it recorded?",2,current,MTD06,low,yes,yes
+32,How many people under 25 are out of work at the moment?,2,current,MUM01,low,yes,yes
+33,What's the going rent for a two-bed in Limerick city?,2,current,RIQ02,low,yes,yes
+34,How much did the State take in from inheritance tax in 2022?,2,current,ITXS01,low,partly,partly
+35,What jobs were most women doing in 1926?,2,current,HCA19,low,no,no
+36,How many dairy cows are there in Cork?,2,current,AVA11,low,partly,no
+37,Are farmers getting older? What share of them are over 65 now compared with 2010?,2,current,AVA60,low,partly,partly
+38,What percentage of homes in Leitrim have a BER of D or worse?,2,current,EBA02,low,yes,yes
+39,Are more people being treated for cocaine problems than ten years ago?,2,current,KTA12,low,partly,partly
+40,How much stuff do we sell to America every year?,2,current,TSA10,low,yes,yes
+41,How many people in Mayo could speak Irish back in 1926?,2,current,HCA24,low,yes,yes
+42,What were the most popular names for baby girls in 2015?,2,current,VSA60,low,yes,yes
+43,What's the average size of a farm in Cavan?,2,current,FSA07,low,partly,no
+1,"How much beef did we sell to Britain in 2019, before Brexit kicked in?",3,new,TSA09,low,partly,partly
+2,How many people from Ukraine are living in Kerry?,3,new,UA34,high,yes,yes
+3,How many people are expected to be living in Ireland by 2050?,3,new,PEC19,high,yes,yes
+4,How many farmers in Mayo are over 65?,3,new,AVA16,low,partly,partly
+5,How many babies were born in Donegal in 2021?,3,new,VSA102,high,yes,yes
+6,Do women still earn less than men on average?,3,new,NONE,,,
+7,How many children were in state care in 2022?,3,new,SCA20,high,yes,yes
+8,How many Brazilians moved here to work last year?,3,new,MEASQ01,low,partly,partly
+9,What's the average rent in Galway city now compared with five years ago?,3,new,RIA02,high,yes,yes
+10,How many people died by suicide in Limerick in 2020?,3,new,VSA112,low,yes,yes
+11,How many people over 80 will there be in Ireland by 2050?,3,new,PEC19,high,yes,yes
+12,"How much rubbish does the average person throw out in a year, and is it going up or down?",3,new,EIIEEA30,high,yes,yes
+13,How much of our electricity came from wind last year?,3,new,ESSA04,high,yes,yes
+14,How much did the government take in from company tax in 2015?,3,new,ITXS01,low,yes,yes
+15,How many people were living in Leitrim back in 1926?,3,new,HCA27,high,yes,yes
+16,How many people were killed on the roads in Donegal in 2019?,3,new,ROA15,high,yes,yes
+17,Are mothers having their first baby later than they did in the 1990s?,3,new,VSA17,high,yes,yes
+18,Are fewer young people getting married now than twenty years ago?,3,new,VSA51,high,yes,yes
+19,Is the west getting wetter than it was 30 years ago?,3,new,MTM09,high,yes,yes
+20,Are more women having their babies by caesarean than ten years ago?,3,new,NONE,,,
+21,What share of kids in Longford go on to college after the Leaving Cert?,3,new,NONE,,,
+22,Was summer 2018 really drier than usual in Dublin?,3,new,MTM09,high,yes,yes
+23,Are there fewer dairy cows in the country now than there were five years ago?,3,new,AAA09,high,yes,yes
+24,How many of the Ukrainians who came here have found work?,3,new,UA29,high,yes,yes
+25,"Are cafes, pubs and restaurants taking in more money than they were before Covid?",3,new,MSA02,low,yes,yes
+26,"How much of the country is planted with trees, county by county?",3,new,NONE,,,
+27,How much of County Wicklow is covered in trees?,3,new,NONE,,,
+28,How many new electric cars were registered last year compared with 2018?,3,new,EIIEEA29,low,partly,partly
+29,How much of our household rubbish actually gets recycled?,3,new,EAA22,low,partly,partly
+30,How many children in primary school are in classes of 30 or more?,3,new,ED105,high,yes,yes
+31,"What was the hottest day of the year in 2018, and where was it recorded?",3,new,MTD06,high,yes,yes
+32,How many people under 25 are out of work at the moment?,3,new,MUM01,high,yes,yes
+33,What's the going rent for a two-bed in Limerick city?,3,new,RIQ02,high,yes,yes
+34,How much did the State take in from inheritance tax in 2022?,3,new,ITXS01,low,partly,partly
+35,What jobs were most women doing in 1926?,3,new,HCA28,high,yes,yes
+36,How many dairy cows are there in Cork?,3,new,AAA11,high,yes,yes
+37,Are farmers getting older? What share of them are over 65 now compared with 2010?,3,new,AVA60,high,partly,partly
+38,What percentage of homes in Leitrim have a BER of D or worse?,3,new,EBA02,high,yes,yes
+39,Are more people being treated for cocaine problems than ten years ago?,3,new,NONE,,,
+40,How much stuff do we sell to America every year?,3,new,TSA10,low,yes,yes
+41,How many people in Mayo could speak Irish back in 1926?,3,new,HCA34,high,yes,yes
+42,What were the most popular names for baby girls in 2015?,3,new,VSA60,high,yes,yes
+43,What's the average size of a farm in Cavan?,3,new,AVA32,high,yes,yes
+1,"How much beef did we sell to Britain in 2019, before Brexit kicked in?",4,new,TSA10,low,partly,partly
+2,How many people from Ukraine are living in Kerry?,4,new,UA34,high,yes,yes
+3,How many people are expected to be living in Ireland by 2050?,4,new,PEC19,high,yes,yes
+4,How many farmers in Mayo are over 65?,4,new,AVA36,high,yes,yes
+5,How many babies were born in Donegal in 2021?,4,new,VSA16,high,yes,yes
+6,Do women still earn less than men on average?,4,new,NONE,,,
+7,How many children were in state care in 2022?,4,new,SCA20,high,yes,yes
+8,How many Brazilians moved here to work last year?,4,new,MEASQ02,low,partly,partly
+9,What's the average rent in Galway city now compared with five years ago?,4,new,RIA02,high,yes,yes
+10,How many people died by suicide in Limerick in 2020?,4,new,VSA112,low,yes,yes
+11,How many people over 80 will there be in Ireland by 2050?,4,new,PEC19,high,yes,yes
+12,"How much rubbish does the average person throw out in a year, and is it going up or down?",4,new,EIIEEA30,high,yes,yes
+13,How much of our electricity came from wind last year?,4,new,ESSA04,high,yes,yes
+14,How much did the government take in from company tax in 2015?,4,new,ITXS01,low,yes,yes
+15,How many people were living in Leitrim back in 1926?,4,new,HCA27,high,yes,yes
+16,How many people were killed on the roads in Donegal in 2019?,4,new,ROA27,high,yes,yes
+17,Are mothers having their first baby later than they did in the 1990s?,4,new,VSA17,high,yes,yes
+18,Are fewer young people getting married now than twenty years ago?,4,new,VSA51,high,yes,yes
+19,Is the west getting wetter than it was 30 years ago?,4,new,MTM05,high,yes,yes
+20,Are more women having their babies by caesarean than ten years ago?,4,new,NONE,,,
+21,What share of kids in Longford go on to college after the Leaving Cert?,4,new,NONE,,,
+22,Was summer 2018 really drier than usual in Dublin?,4,new,MTM09,high,yes,yes
+23,Are there fewer dairy cows in the country now than there were five years ago?,4,new,AAA09,high,yes,yes
+24,How many of the Ukrainians who came here have found work?,4,new,UA29,high,yes,yes
+25,"Are cafes, pubs and restaurants taking in more money than they were before Covid?",4,new,MSA02,high,yes,yes
+26,"How much of the country is planted with trees, county by county?",4,new,NONE,,,
+27,How much of County Wicklow is covered in trees?,4,new,NONE,,,
+28,How many new electric cars were registered last year compared with 2018?,4,new,EIIEEA29,low,partly,partly
+29,How much of our household rubbish actually gets recycled?,4,new,EAA22,low,partly,partly
+30,How many children in primary school are in classes of 30 or more?,4,new,ED105,high,yes,yes
+31,"What was the hottest day of the year in 2018, and where was it recorded?",4,new,MTD06,high,yes,yes
+32,How many people under 25 are out of work at the moment?,4,new,MUM01,high,yes,yes
+33,What's the going rent for a two-bed in Limerick city?,4,new,RIQ02,high,yes,yes
+34,How much did the State take in from inheritance tax in 2022?,4,new,ITXS01,low,partly,partly
+35,What jobs were most women doing in 1926?,4,new,HCA28,high,yes,yes
+36,How many dairy cows are there in Cork?,4,new,AAA11,high,yes,yes
+37,Are farmers getting older? What share of them are over 65 now compared with 2010?,4,new,AVA60,high,partly,partly
+38,What percentage of homes in Leitrim have a BER of D or worse?,4,new,EBA02,high,yes,yes
+39,Are more people being treated for cocaine problems than ten years ago?,4,new,NONE,,,
+40,How much stuff do we sell to America every year?,4,new,TSA13,high,yes,yes
+41,How many people in Mayo could speak Irish back in 1926?,4,new,HCA34,high,yes,yes
+42,What were the most popular names for baby girls in 2015?,4,new,VSA60,high,yes,yes
+43,What's the average size of a farm in Cavan?,4,new,AVA32,high,yes,yes

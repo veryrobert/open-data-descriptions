@@ -1,0 +1,9 @@
+{
+  "name": "open-data-descriptions",
+  "private": true,
+  "scripts": {
+    "styles": "sass --load-path=node_modules --style=compressed --no-source-map --quiet-deps styles/styles.scss docs/site.css",
+    "serve": "python3 -m http.server 8080 -d docs"
+  },
+  "dependencies": { "govuk-frontend": "6.6.0", "sass": "^1.109.0" }
+}

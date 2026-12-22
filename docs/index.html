@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-IE" class="govuk-template">
+<head>
+<meta charset="utf-8">
+<title>Open data descriptions pilot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A pilot that rewrote 2,046 dataset descriptions on data.gov.ie so people and AI tools can find the right one.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="govuk-template__body">
+<script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header class="pd-header"><div class="govuk-width-container"><p class="pd-header__name">Open data descriptions</p></div></header>
+<section aria-label="Menu" class="govuk-service-navigation" data-module="govuk-service-navigation"><div class="govuk-width-container"><div class="govuk-service-navigation__container"><nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+<button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden>Menu</button>
+<ul class="govuk-service-navigation__list" id="navigation">
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#why">Why it matters</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#compare">Compare</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#results">Results</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#how">How to do it</a></li>
+</ul></nav></div></div></section>
+<div class="govuk-width-container">
+<div class="govuk-phase-banner"><p class="govuk-phase-banner__content"><strong class="govuk-tag govuk-phase-banner__content__tag">Pilot</strong><span class="govuk-phase-banner__text">This is unofficial. It is not run by data.gov.ie or the CSO.</span></p></div>
+<main class="govuk-main-wrapper" id="main-content">
+
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<h1 class="govuk-heading-xl">Most descriptions on data.gov.ie only repeat the title</h1>
+<p class="govuk-body-l">We rewrote 2,046 descriptions. AI tools then found the right data far more often.</p>
+
+<h2 class="govuk-heading-l" id="why">Why it matters</h2>
+<p class="govuk-body">People and AI tools use the description to choose a dataset. For 14,200 of the 23,109 datasets, that is just the title again. All 14,200 come from the Central Statistics Office (CSO).</p>
+<table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s">One dataset, before and after</caption><tbody class="govuk-table__body">
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Current</th><td class="govuk-table__cell">Homes that have been tested for radon</td></tr>
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">New</th><td class="govuk-table__cell" id="ex">Homes that have been tested for radon. Broken down by Yes/No (No; Don't know; Yes) and Sex of respondent (All sexes; Female; Male). Period: 2024. Unit: % of weighted households. Source: Household Environmental Behaviours - Waste and Recycling, Central Statistics Office, Ireland. Last updated: 2025-07-11.</td></tr>
+</tbody></table>
+</div></div>
+
+<h2 class="govuk-heading-l" id="compare">Compare the search results</h2>
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<form id="f" novalidate>
+<div class="govuk-form-group"><label class="govuk-label" for="q">Ask a question or type a topic</label>
+<div class="pd-search"><input class="govuk-input" id="q" name="q" type="search" autocomplete="off"><button class="govuk-button" data-module="govuk-button">Search</button></div></div>
+<div class="govuk-form-group"><label class="govuk-label" for="all">Or choose an example</label><select class="govuk-select" id="all" name="all"><option value="">Choose a question</option></select></div>
+</form>
+</div></div>
+<div class="govuk-grid-row" aria-live="polite">
+<div class="govuk-grid-column-one-half"><h3 class="govuk-heading-m">Current descriptions</h3><p class="govuk-hint" id="so">Loading</p><ol class="pd-result-list" id="ro"></ol></div>
+<div class="govuk-grid-column-one-half"><h3 class="govuk-heading-m">New descriptions</h3><p class="govuk-hint" id="sn">Loading</p><ol class="pd-result-list" id="rn"></ol></div>
+</div>
+
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<h2 class="govuk-heading-l" id="results">Results</h2>
+<p class="govuk-body">Four AI testers each answered 43 questions. Two used the current descriptions and two used the new ones.</p>
+<table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s">Out of 43 questions, for each tester</caption>
+<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Tester</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Current</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">New</th></tr></thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Found data that answers the question</th><td class="govuk-table__cell govuk-table__cell--numeric">16 and 20</td><td class="govuk-table__cell govuk-table__cell--numeric">30 and 31</td></tr>
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Was sure of the answer</th><td class="govuk-table__cell govuk-table__cell--numeric">0 and 1</td><td class="govuk-table__cell govuk-table__cell--numeric">27 and 30</td></tr>
+</tbody></table>
+<details class="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">How we tested, and the limits</span></summary><div class="govuk-details__text">
+<ul class="govuk-list govuk-list--bullet">
+<li>AI wrote the questions from a list of subjects, without seeing the data.</li>
+<li>Two AI judges marked the answers without knowing which descriptions were used. They agreed on every correct answer.</li>
+<li>Each of the 2 testers using new descriptions was sure of 1 answer that only partly fitted.</li>
+<li>Testers could not open the data. Tools that can may do better.</li>
+<li>No members of the public took part.</li>
+</ul></div></details>
+
+<h2 class="govuk-heading-l" id="how">How to do it</h2>
+<p class="govuk-body">A script writes each description from details the CSO already publishes. It could run in one of 3 places.</p>
+<table class="govuk-table pd-small"><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Where</th><th scope="col" class="govuk-table__header">Who does it</th><th scope="col" class="govuk-table__header">Who it helps</th></tr></thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">data.gov.ie</th><td class="govuk-table__cell">The Open Data Unit</td><td class="govuk-table__cell">Everyone who uses the portal</td></tr>
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">The CSO's own system</th><td class="govuk-table__cell">The CSO</td><td class="govuk-table__cell">Users of the portal and the CSO's site</td></tr>
+<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">A separate public file</th><td class="govuk-table__cell">Anyone</td><td class="govuk-table__cell">Only tools that load the file</td></tr>
+</tbody></table>
+<h3 class="govuk-heading-m">Steps</h3>
+<ol class="govuk-list govuk-list--number govuk-list--spaced">
+<li>Agree the wording with the CSO.</li>
+<li>Test it with real users.</li>
+<li>Remove dead and duplicate datasets.</li>
+<li>Run the script on all 14,200 CSO datasets, and again when each one changes.</li>
+<li>Move on to the 664 short or missing descriptions from other bodies. A person must check these.</li>
+</ol>
+</div></div>
+</main></div>
+<footer class="govuk-footer"><div class="govuk-width-container"><p class="govuk-body-s govuk-!-margin-bottom-0">Counts are from 21 December 2026. CSO data is used under <a class="govuk-footer__link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The CSO has not endorsed this pilot. <a class="govuk-footer__link" href="https://github.com/veryrobert/open-data-descriptions">Get the code and data</a>.</p></div></footer>
+<script type="module" src="js/app.js"></script>
+</body></html>

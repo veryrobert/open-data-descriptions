@@ -6,6 +6,7 @@ $border: #8dbcb2;
 @use "govuk-frontend/dist/govuk" as * with (
   $govuk-font-family: ("Lato", arial, sans-serif),
   $govuk-include-default-font-face: false,
+  $govuk-page-width: 760px, // one column: everything on the page shares these edges
   $govuk-button-background-colour: $green,
   $govuk-functional-colours: (brand: $green, template-background: $tint, surface-background: $tint, surface-border: $border, link: #00665a, link-hover: #00332b)
 );

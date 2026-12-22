@@ -42,6 +42,63 @@ function index(tables, key) {
   };
 }
 
+// Splits a new description into labelled parts, for display only.
+const PARTS = [["Measures", "Measures: "], ["Broken down by", "Broken down by "], ["Covers", "Covers "], ["Years", "Period: "], ["Years", "Years covered: "], ["Unit", "Unit: "], ["Units", "Units: "], ["Source", "Source: "], ["CSO note", "CSO note: "], ["Last updated", "Last updated: "]];
+function parts(text) {
+  const found = [];
+  let from = 0;
+  for (const [label, start] of PARTS) {
+    const at = text.indexOf(". " + start, from);
+    if (at < 0) continue;
+    found.push({ label, at, begin: at + 2 + start.length });
+    from = at + 1;
+  }
+  return found
+    .map((f, i) => [f.label, text.slice(f.begin, found[i + 1]?.at ?? text.length).replace(/\.$/, "").trim()])
+    .filter(([, value]) => value);
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const M = MONTHS.join("|");
+const dates = (s) => s
+  .replace(new RegExp(`(\\d{4}) (${M}) (\\d{1,2})(?!\\d)`, "g"), (_, y, m, d) => `${+d} ${m} ${y}`)
+  .replace(new RegExp(`(\\d{4}) ((?:${M})(?:-(?:${M}))?)(?! \\d)`, "g"), "$2 $1")
+  .replace(/(\d{4})-(\d\d)-(\d\d)/g, (_, y, m, d) => `${+d} ${MONTHS[m - 1]} ${y}`)
+  .replace(/(\d{4})M(\d\d)/g, (_, y, m) => `${MONTHS[m - 1]} ${y}`)
+  .replace(/(\d{4})H([12])/g, (_, y, h) => `${h === "1" ? "first" : "second"} half of ${y}`)
+  .replace(/(\d{4})Q(\d)/g, "Q$2 $1")
+  .replace(/(\d{4})W(\d\d)/g, (_, y, w) => `week ${+w} of ${y}`)
+  .replace(/ \((\w[\w-]*)\)$/, ", $1");
+const CATCH_ALL = /^(all|both|total|state|ireland)\b/i;
+const examples = (s) => s.replace(/\((\d+) categories, including ([^;]+(?:; [^;]+?)*?)\)(?=, [A-Z]| and [A-Z]|$)/g, (_, n, list) => {
+  const items = list.split("; ");
+  const named = items.filter((x) => !CATCH_ALL.test(x));
+  return `(${n}, such as ${(named.length ? named : items).slice(0, 2).join(" and ")})`;
+});
+const BULLETS = {
+  "Measures": (v) => "Measures: " + v,
+  "Broken down by": (v) => "Broken down by: " + examples(v),
+  "Covers": (v) => "Covers " + v,
+  "Years": (v) => "Years: " + dates(v),
+  "Unit": (v) => "Unit: " + v,
+  "Units": (v) => "Units: " + v,
+  "Source": (v) => "Source: " + v,
+  "Last updated": (v) => "Last updated: " + dates(v),
+};
+function bullets(text, skip = []) {
+  const ul = document.createElement("ul");
+  ul.className = "govuk-list govuk-list--bullet pd-bullets";
+  for (const [label, value] of parts(text)) {
+    if (!BULLETS[label] || skip.includes(label)) continue;
+    const li = document.createElement("li");
+    const line = document.createElement("span");
+    line.textContent = BULLETS[label](value);
+    li.append(line);
+    ul.append(li);
+  }
+  return ul;
+}
+
 function show(list, status, found, key, right) {
   list.replaceChildren(...found.slice(0, 4).map((t) => {
     const li = document.createElement("li");
@@ -59,10 +116,14 @@ function show(list, status, found, key, right) {
     a.href = "https://data.gov.ie/dataset/" + encodeURIComponent(t.name);
     a.textContent = t.title;
     h.append(a);
-    const p = document.createElement("p");
-    p.className = "pd-result__notes";
-    p.textContent = t[key];
-    li.append(h, p);
+    if (key === "new") {
+      li.append(h, bullets(t.new, ["Last updated"]));
+    } else {
+      const p = document.createElement("p");
+      p.className = "pd-result__notes";
+      p.textContent = t.old;
+      li.append(h, p);
+    }
     return li;
   }));
   const place = right ? found.findIndex((t) => right.includes(t.code)) + 1 : 0;
@@ -70,6 +131,9 @@ function show(list, status, found, key, right) {
     : !right ? `${found.length.toLocaleString("en-IE")} found`
     : place ? `Right dataset is number ${place} in the list` : "Right dataset not found";
 }
+
+const example = $("ex").textContent;
+$("ex").replaceChildren(example.slice(0, example.indexOf(". ")), bullets(example));
 
 let search, questions = [];
 function run(text) {

@@ -25,3 +25,5 @@ html { scroll-padding-top: govuk-spacing(3); }
 select.govuk-select { width: 100%; }
 .govuk-table td { overflow-wrap: break-word; }
 @include govuk-media-query($until: tablet) { .pd-small td, .pd-small th { @include govuk-font($size: 16); hyphens: auto; } .pd-header__name { font-size: 19px; } }
+.pd-bullets { @include govuk-font($size: 16); margin: 0; > li { margin-bottom: 2px; } }
+.pd-result .pd-bullets span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

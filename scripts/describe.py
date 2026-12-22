@@ -40,6 +40,7 @@ def build(m):
     if tm:
         y=cats(D[tm[0]]); f=FREQ.get((re.search(r"TLIST\((\w)",tm[0])or[0,""])[1],"")
         t=(y[0] if len(y)==1 else f"{y[0]} to {y[-1]}"); facts["time"]=y
+        f="quarterly" if re.match(r"\d{4}Q\d",y[0]) else f
         yr=[int(v[:4]) for v in y if re.match(r"\d{4}",v)]
         gap=f=="annual" and len(yr)>1 and max(yr)-min(yr)+1>len(set(yr))
         if gap: t=(", ".join(y) if len(y)<=12 else f"{t}, {len(y)} selected years"); t=f"Years covered: {t}."

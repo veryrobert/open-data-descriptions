@@ -103,12 +103,6 @@ function show(list, status, found, key, right) {
   list.replaceChildren(...found.slice(0, 4).map((t) => {
     const li = document.createElement("li");
     li.className = "pd-result";
-    if (right?.includes(t.code)) {
-      const tag = document.createElement("strong");
-      tag.className = "govuk-tag";
-      tag.textContent = "Answers the question";
-      li.append(tag);
-    }
     const h = document.createElement("p");
     h.className = "pd-result__title";
     const a = document.createElement("a");
@@ -116,13 +110,20 @@ function show(list, status, found, key, right) {
     a.href = "https://data.gov.ie/dataset/" + encodeURIComponent(t.name);
     a.textContent = t.title;
     h.append(a);
+    li.append(h);
+    if (right?.includes(t.code)) {
+      const tag = document.createElement("strong");
+      tag.className = "govuk-tag";
+      tag.textContent = "Answers the question";
+      li.append(tag);
+    }
     if (key === "new") {
-      li.append(h, bullets(t.new, ["Last updated"]));
+      li.append(bullets(t.new, ["Last updated"]));
     } else {
       const p = document.createElement("p");
       p.className = "pd-result__notes";
       p.textContent = t.old;
-      li.append(h, p);
+      li.append(p);
     }
     return li;
   }));

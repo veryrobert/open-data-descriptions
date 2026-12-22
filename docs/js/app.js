@@ -99,7 +99,7 @@ function bullets(text, skip = []) {
   return ul;
 }
 
-// Lists the first 4 results and returns a short account of them.
+// Lists the first 4 results and returns the right dataset's place (0 if missing), or how many were found.
 function show(list, found, key, right) {
   list.replaceChildren(...found.slice(0, 4).map((t) => {
     const li = document.createElement("li");
@@ -129,8 +129,18 @@ function show(list, found, key, right) {
     return li;
   }));
   const place = right ? found.findIndex((t) => right.includes(t.code)) + 1 : 0;
-  return right ? (place ? `right dataset is number ${place}` : "right dataset not found")
-    : found.length ? `${found.length.toLocaleString("en-IE")} datasets found` : "nothing found";
+  return right ? place : found.length;
+}
+
+const NTH = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"];
+const ending = (n) => (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th");
+const came = (n) => (n ? "came " + (NTH[n] ?? n + ending(n)) : "was not found");
+const count = (n) => (n ? `${n.toLocaleString("en-IE")} dataset${n === 1 ? "" : "s"}` : "no datasets");
+function summary(current, rewritten, known) {
+  const say = known ? came : count;
+  const start = known ? "The right dataset " : "This search finds ";
+  return current === rewritten ? `${start}${say(current)} with both sets of descriptions.`
+    : `${start}${say(current)} with the current descriptions and ${say(rewritten)} with the new ones.`;
 }
 
 const example = $("ex").textContent;
@@ -142,7 +152,7 @@ function run(text) {
   const known = questions.find((x) => x.q === text.trim());
   const current = show($("ro"), search.old(text), "old", known?.ok);
   const rewritten = show($("rn"), search.new(text), "new", known?.ok);
-  $("summary").replaceChildren(`Current descriptions: ${current}.`, document.createElement("br"), `New descriptions: ${rewritten}.`);
+  $("summary").textContent = summary(current, rewritten, known);
 }
 $("f").addEventListener("submit", (e) => { e.preventDefault(); run($("q").value); });
 $("examples").addEventListener("click", (e) => {
@@ -163,5 +173,5 @@ try {
   if (!$("q").value) $("q").value = qs.find((x) => x.q.includes("Malin Head")).q;
   run($("q").value);
 } catch {
-  $("summary").textContent = "The data did not load. Refresh the page to try again.";
+  $("summary").textContent = "The data did not load, so refresh the page to try again.";
 }

@@ -29,7 +29,7 @@ def build(m):
     stats=list(dict.fromkeys(stats))
     for k in m["id"]:
         if k in tm or k in me: continue
-        c=cats(D[k]); l=clean(D[k]["label"])
+        c=cats(D[k]); l=re.sub(r" of respondent$","",clean(D[k]["label"]))
         if len(c)==1:
             if c[0].lower() in("ireland","state"): only=c[0]
             else: br.append(f"{l} ({c[0]} only)")

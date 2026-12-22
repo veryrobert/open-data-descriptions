@@ -41,6 +41,12 @@ The script uses details the CSO publishes and does not use AI.
 
 Edit the files in `docs`. To change the styles, edit `styles/styles.scss`, then run `npm install` and `npm run styles`.
 
+## Change the page password
+
+The page asks for a password, which only stops casual viewing because everything in this repo is public.
+
+Run `node scripts/password.mjs "the new password"`, then use the line it prints to replace the `LOCK` line in `docs/js/app.js`.
+
 ## Licences
 
 CSO data is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and has been adapted. The page uses [GOV.UK Frontend](https://github.com/alphagov/govuk-frontend) (MIT) and the Lato typeface (SIL Open Font License).

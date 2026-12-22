@@ -32,3 +32,6 @@ html { scroll-padding-top: govuk-spacing(3); }
 .govuk-heading-m { padding-top: govuk-spacing(3); margin-bottom: govuk-spacing(2); }
 // Tags are 14px, smaller than the GOV.UK scale.
 .govuk-tag { font-size: 14px; }
+[hidden] { display: none !important; }
+.govuk-template:has(#gate) { background: #fff; } // no footer on the password screen
+.govuk-error-message { @include govuk-font-size($size: 16); }

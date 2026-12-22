@@ -5,12 +5,26 @@
 <title>Better descriptions for open data</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A pilot that rewrote 2,046 dataset descriptions on data.gov.ie so people and AI tools can find the right one.">
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="govuk-template__body">
 <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
-<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" id="skip" hidden>Skip to main content</a>
 <header class="pd-header"><div class="govuk-width-container"><p class="pd-header__name">Open data descriptions</p></div></header>
+<div class="govuk-width-container" id="gate"><main class="govuk-main-wrapper">
+<h1 class="govuk-heading-l">Enter the password</h1>
+<noscript><p class="govuk-body">Turn on JavaScript in your browser to see this page.</p></noscript>
+<form id="unlock" novalidate>
+<div class="govuk-form-group govuk-password-input" data-module="govuk-password-input" id="unlock-group">
+<label class="govuk-label" for="password">Password</label>
+<p class="govuk-error-message" id="password-error" hidden></p>
+<div class="govuk-input__wrapper govuk-password-input__wrapper"><input class="govuk-input govuk-password-input__input govuk-js-password-input-input govuk-input--width-20" id="password" name="password" type="password" spellcheck="false" autocomplete="current-password" autocapitalize="none"><button type="button" class="govuk-button govuk-button--secondary govuk-password-input__toggle govuk-js-password-input-toggle" data-module="govuk-button" aria-controls="password" aria-label="Show password" hidden>Show</button></div>
+</div>
+<button class="govuk-button" data-module="govuk-button">Continue</button>
+</form>
+</main></div>
+<div id="content" hidden>
 <section aria-label="Menu" class="govuk-service-navigation" data-module="govuk-service-navigation"><div class="govuk-width-container"><div class="govuk-service-navigation__container"><nav aria-label="Menu" class="govuk-service-navigation__wrapper">
 <button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden>Menu</button>
 <ul class="govuk-service-navigation__list" id="navigation">
@@ -99,5 +113,6 @@
 <p class="govuk-body-s govuk-!-margin-bottom-1">This pilot uses CSO data under <a class="govuk-footer__link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, but the CSO has not endorsed it.</p>
 <p class="govuk-body-s govuk-!-margin-bottom-0">The counts are from 21 December 2026.</p>
 </div></div></div></footer>
+</div>
 <script type="module" src="js/app.js"></script>
 </body></html>

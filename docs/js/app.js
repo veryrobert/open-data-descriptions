@@ -3,6 +3,46 @@ initAll();
 
 const $ = (id) => document.getElementById(id);
 
+// The password only stops casual viewing, because these files are public.
+// To change it, run scripts/password.mjs and replace this line.
+const LOCK = { salt: "ffe25af5cc070d457fecc72a65422a7e", hash: "524a99fad449a22187f32719e58c00af131c30ce6791f9997825fa5b1dfa7fd6" };
+async function matches(word) {
+  const bytes = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", bytes.encode(word), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: bytes.encode(LOCK.salt), iterations: 300000 }, key, 256);
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("") === LOCK.hash;
+}
+const saved = {
+  get: () => { try { return localStorage.getItem("unlocked"); } catch { return null; } },
+  set: () => { try { localStorage.setItem("unlocked", LOCK.hash); } catch { /* storage is off, so ask again next time */ } },
+};
+function refuse(message) {
+  const error = $("password-error");
+  const prefix = document.createElement("span");
+  prefix.className = "govuk-visually-hidden";
+  prefix.textContent = "Error: ";
+  error.replaceChildren(prefix, message);
+  error.hidden = false;
+  $("unlock-group").classList.add("govuk-form-group--error");
+  $("password").classList.add("govuk-input--error");
+  $("password").setAttribute("aria-describedby", "password-error");
+  $("password").focus();
+}
+if (saved.get() !== LOCK.hash) {
+  await new Promise((open) => {
+    $("unlock").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const word = $("password").value.trim();
+      if (!word) return refuse("Enter the password");
+      if (!(await matches(word))) return refuse("The password is not correct");
+      saved.set();
+      open();
+    });
+  });
+}
+$("gate").remove();
+$("content").hidden = $("skip").hidden = false;
+
 // The same keyword search (BM25) is used for both sets of descriptions.
 const STOP = new Set("a an and are at be by did do does for from had has have how i if in is it its last many more much my of on or per that the their them there they this to was were what when which who will with year years ireland irish people number each".split(" "));
 const ENDINGS = ["ations", "ation", "ings", "ing", "ies", "ers", "es", "ed", "er", "s"];
